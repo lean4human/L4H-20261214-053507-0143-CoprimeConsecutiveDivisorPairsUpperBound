@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "ε 等于零或小于零时没有上界义务。ε 大于零且任意接近零时仍须满足原量词。",
+      "clause": "positive-exponent",
+      "conclusion": "对每个有效指数必须能选出一个阈值，使它对应的严格上界在阈值之后全部成立。",
+      "definitions": "ℝ 给出连续的实数指数域，任意小的正实数均可用。右边幂运算的指数是此处绑定的同一个 ε。",
+      "dependencies": "这一条件使用实数上的严格序。正指数的含义直接来自 1978 年原文第 483 页开头的公式前引语。",
+      "hypotheses": "该处仅要求 0 < ε，题面两种语言均未限制指数为整数、有理数或小于一。",
+      "nonvacuity": "二分之一是合法的实指数。书面否证固定此值并使反例超过任意阈值，足以推翻全称量词。",
+      "quantifiers": "外层全称量词绑定任意实数 ε，蕴含的左边把有效范围恰好限定为严格正实数。阈值在该全称量词作用域内。",
+      "scope_and_credit": "Erdős 与 Hall 针对每个正指数给出同一形式的猜想。后续文献只需反驳一个指数就能回答整条逐点提问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = N 包含在范围内。可能出现的有限前缀例外可由提高 N 排除，单个有限反例不足以否证渐近命题。",
+      "clause": "eventual-threshold",
+      "conclusion": "给定指数和所选阈值，严格上界须覆盖从 N 本身起的整个尾部，无须附加密度或因子结构假设。",
+      "definitions": "阈值的正性以自然数不等式表达。自然数 atTop 上的最终成立可展开为存在自然数起点，若该起点为零可将它提高到一。",
+      "dependencies": "正阈值写法对应固定上游第二问在自然数 atTop 滤子上的最终成立，使用该滤子的尾部基。",
+      "hypotheses": "受检数满足 N ≤ n，配合 0 < N 可推出 0 < n，因此题面所说的整数可直接以自然数表示。",
+      "nonvacuity": "每个正自然数 N 都至少允许 n = N 以及任意大的 n。正性不会让尾部全称要求因范围为空而成立。",
+      "quantifiers": "存在量词选取可依赖 ε 的 N，并在它后面量化每个 n。对同一个 ε 选中的 N 适用于其后的全部整数。",
+      "scope_and_credit": "阈值是对 1978 年逐点预期的渐近展开，固定索引的第二问提供对应语境。它不使用第 1100 题第一问的密度条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 等于一时首项和末项是同一个元素，序列长度为一。n 等于零时的整除集合不进入定理使用范围。",
+      "clause": "divisor-order",
+      "conclusion": "枚举的首项是 1，末项是 n，长度是 n.divisors.card。该序列与原文的正因子递增排列逐项一致。",
+      "definitions": "Nat.nth 按自然数从小到大选取满足整除谓词的元素。原文第一项 d₁ 对应 Lean 的索引零。",
+      "dependencies": "Nat.nth 对自然数谓词按序取值，Nat.divisors 给出正自然数的有限因子集。两者在正 n 上以同一整除关系确定元素。",
+      "hypotheses": "当 n 为正时，零不能整除 n，所有整除 n 的自然数均为正且至多为 n，所以枚举有限。",
+      "nonvacuity": "例如 n 等于六时，四个索引依次给出 1、2、3、6，严格递增并包含所有正因子。",
+      "quantifiers": "对尾部的每个正整数 n 单独枚举所有正因子。每个有效索引都属于该整数的因子序列。",
+      "scope_and_credit": "因子按数值递增的约定见 Erdős 与 Hall 印本第 479 页。该顺序也出现在 Erdős 与 Tenenbaum 印本第 286 页的式（1.1）。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对 n 等于一，因子数减一为零，Fin 域为空且计数为零。最后一对的第二项刚好是序列中的 n。",
+      "clause": "coprime-pair-count",
+      "conclusion": "Finset.filter 保留恰好满足互素条件的索引，取 card 得到原文定义的 f(n)，也就是冻结稿的所记计数。",
+      "definitions": "自然数索引 i 和 i 加一对应纸面第 i 加一项和第 i 加二项。Nat.Coprime 判定这两个因子的最大公因数是否为一。",
+      "dependencies": "计数依赖 Mathlib 的 Fin 枚举、Finset 过滤与基数，以及 Nat.Coprime 的可判定性。环境中无附加数学假设。",
+      "hypotheses": "索引严格小于因子数减一，保证两项都在因子表内，且上端点一定是下端点的紧邻后继。",
+      "nonvacuity": "例如 n 等于六时，三组相邻候选中互素的恰为一与二、二与三两组，定义给出计数二。",
+      "quantifiers": "固定一个 n 后，Fin 类型遍历从零起的全部相邻对起点。过滤对每个起点独立判断一次。",
+      "scope_and_credit": "Erdős 与 Hall 第 480 页的 f(n) 和 Erdős 与 Tenenbaum 第 286 页的 f(n) 都计数同样的相邻互素对。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 等于一时，自然对数等于零且 ε 严格为正。零的正实次幂为零，最后的指数函数值为一。",
+      "clause": "natural-log",
+      "conclusion": "右侧为先算 log n，再取 ε 次幂，最后算 exp 的复合表达式，运算顺序与两种语言的显示式相同。",
+      "definitions": "Real.log 是实自然对数，括号内的强制转换仅改变数的类型。指数函数应用于对数的 ε 次幂。",
+      "dependencies": "该片段使用 Mathlib 的 Real.log 和自然数到实数的转换。后续两个运算分别采用实幂和 Real.exp。",
+      "hypotheses": "n 位于正的自然数阈值之后，所以对数的自变量为正，且自然对数值非负。",
+      "nonvacuity": "当 n 大于一时，对数值严格为正。取 ε 为二分之一时，幂项是自然对数的平方根。",
+      "quantifiers": "每个过阈值的 n 都先嵌入实数再取自然对数。外层的实指数 ε 在该对数值上取幂。",
+      "scope_and_credit": "自然对数解释与两篇论文所用的指数和迭代对数尺度相符。1989 年定理分母中的二重对数另有明确记号。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两边相等即违反严格小于。第 4 定理所推出的反例满足更强的严格大于，且可超过任何有限前缀。",
+      "clause": "strict-upper-bound",
+      "conclusion": "原问和 Lean 都采用正向严格小于。其否定方向要求对每个阈值找到左边大于或等于右边的反例。",
+      "definitions": "tauPerp 的自然数计数显式转为实数，与自然对数的 ε 次实幂所对应的实指数函数值比较。",
+      "dependencies": "书面否证使用 Erdős 与 Tenenbaum 第 289 页定理 4，并用正对数平方根的最终单调性比较 n 与截点 x。",
+      "hypotheses": "实指数严格为正且 n 位于正阈值的尾部。命题未要求平方自由、固定素因子个数或在密度一集合上取值。",
+      "nonvacuity": "将 ε 固定为二分之一时，最大值下界的对数最终超过 log x 的平方根及任意固定常数，因此反例的 n 无界。",
+      "quantifiers": "严格比较在对任意正 ε 存在正 N、且对每个 n ≥ N 的量词内部。否证须固定一个 ε 并挑战所有正 N。",
+      "scope_and_credit": "严格上界是 Erdős 与 Hall 1978 年第 483 页的猜想。Erdős 与 Tenenbaum 的后续定理否证这一项，且没有由此确定完整最大阶。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "78a1f44af6b1e706ec876cd0d0990a7f3483fbe02fdc0fffde92db5bf992b1bd",
+  "repository": "lean4human/L4H-20261214-053507-0143-CoprimeConsecutiveDivisorPairsUpperBound",
+  "reviewer_operation": "site-review-c_39fZun3wID7EpWoij1wCF1WM_RE7kRtSuI21UY0B4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1978 年期刊版第 479 页规定正因子按数值递增，第 480 页用相邻因子的最大公因数为一来定义 f(n)，第 483 页首段原句是 “It would be reasonable to expect that for every ε > 0”，下一行给出严格上界。冻结稿把该预期按固定索引第二问的渐近记号展开为每个正实指数各有正阈值。一个证明即可建立原逐点上界，一个否证只需固定某个正指数并给出无界反例。1989 年定理 4 对同一计数给出到截点为止的最大值下界，足以在指数二分之一时做到后者。只审核这一条逐点主张。",
+  "source_digest": "3cb7d59d1cd3a7480e801be83966d286b0d73aa04e2651204cce7709c5d5b7b1",
+  "target_id": "proposition"
+}
