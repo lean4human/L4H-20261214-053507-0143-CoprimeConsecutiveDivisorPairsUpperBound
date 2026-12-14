@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f58efcf9601f79922a970083bf9cde03db88bcf9a13fcc9d71f908562d1164ff",
-      "source": {
-        "revision": "6b09a7c7c50ea33cb8ea479c91eee6a64b01e694",
-        "path": "README.md",
-        "sha256": "3cb7d59d1cd3a7480e801be83966d286b0d73aa04e2651204cce7709c5d5b7b1",
-        "authors": [
-          "Paul Erdős",
-          "R. R. Hall"
-        ],
-        "locator": "Printed p. 483, opening paragraph and its displayed conjectural bound. The counting function is defined on printed p. 480.",
-        "prior_credit": "Paul Erdős and R. R. Hall proposed the upper bound in their 1978 paper."
-      },
       "reading": {
         "en": {
           "statement": "For each positive real number $\\varepsilon$, is there a positive integer threshold $N$ such that the following inequality holds for every integer $n\\ge N$?\n$$\n\\tau_\\perp(n)<\\exp\\bigl((\\log n)^\\varepsilon\\bigr).\n$$",
@@ -36,7 +23,44 @@
           "title": "相邻互素因子对数量的逐点上界猜想",
           "value": "形式化保留严格不等式，并允许起始阈值随正实数指数变化，明确了原题的渐近量词。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "阈值处取等仍须检查。整数一只有一个正因子、互素相邻对计数为零，指数为正时右式为一。整数零不在量词的有效部分。",
+        "correspondence": {
+          "conclusion": "计数按自然数计算后嵌入实数，与自然对数先取实指数幂、再取实指数函数所得的量比较，保留严格小于。",
+          "correspondence": "题面采用渐近读法，自然数向无穷最终成立等价于存在正整数阈值。固定上游第二问的否定号内正是这个肯定命题。",
+          "definitions": "源码将正因子按数值用从零开始的自然数索引枚举，逐个检查相邻两项是否互素，再取通过检查的索引数。",
+          "hypotheses": "指数是严格为正的实数，阈值是可以依赖指数的正整数。受检整数的唯一附加条件是位于该阈值及以上。",
+          "reviewer": "site-review-c_39fZun3wID7EpWoij1wCF1WM_RE7kRtSuI21UY0B4",
+          "scope": "覆盖 Erdős Problems 第 1100 题第二问的逐点上界。该题同页的密度一比值发散、平方自由极值和原论文的均值问题是其他命题。",
+          "source_statement": "Erdős 与 Hall 合著的 1978 年期刊版印本第 483 页首段对每个正指数提出这个逐点上界，印本第 479 至 480 页给出因子次序和计数定义。"
+        },
+        "dependencies": "目标导入 Mathlib，使用自然数因子枚举、互素判定、有限集基数及实对数、幂和指数函数。书面否证来自 Erdős 与 Tenenbaum 的定理 4 及其渐近推论。",
+        "domains": "指数取正实数，阈值和受检数取自然数。阈值为正且不超过受检数，把后者的有效范围精确限制在正整数。",
+        "evidence": {
+          "audit_sha256": "9158dcbcad0d00360f9633776d4b7f6c0874839462a6b057449af57fd0f1a98b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "78a1f44af6b1e706ec876cd0d0990a7f3483fbe02fdc0fffde92db5bf992b1bd"
+        },
+        "nonvacuity": "每个有限正阈值之后都包含无限多个整数。一个固定的小反例可被提高阈值略过，文献给出同一个正指数下任意大的反例。",
+        "preparer": "site-publication-6b09a7c7c50ea33cb8ea479c91eee6a64b01e694",
+        "reviewer": "site-review-c_39fZun3wID7EpWoij1wCF1WM_RE7kRtSuI21UY0B4",
+        "source_sha256": "3cb7d59d1cd3a7480e801be83966d286b0d73aa04e2651204cce7709c5d5b7b1",
+        "target_digest": "f58efcf9601f79922a970083bf9cde03db88bcf9a13fcc9d71f908562d1164ff"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "R. R. Hall"
+        ],
+        "locator": "Printed p. 483, opening paragraph and its displayed conjectural bound. The counting function is defined on printed p. 480.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and R. R. Hall proposed the upper bound in their 1978 paper.",
+        "revision": "6b09a7c7c50ea33cb8ea479c91eee6a64b01e694",
+        "sha256": "3cb7d59d1cd3a7480e801be83966d286b0d73aa04e2651204cce7709c5d5b7b1"
+      },
+      "state": "ready",
+      "target_digest": "f58efcf9601f79922a970083bf9cde03db88bcf9a13fcc9d71f908562d1164ff"
     }
   }
 }
