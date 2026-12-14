@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-053507-0143-CoprimeConsecutiveDivisorPairsUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f58efcf9601f79922a970083bf9cde03db88bcf9a13fcc9d71f908562d1164ff",
+      "source": {
+        "revision": "a35239cda82a11c13d36c094472c42c6c949891f",
+        "path": "README.md",
+        "sha256": "ff35e3f8bff1fca9182eef81499583055b84286cb96798d0594125ed2bd1ed3d",
+        "authors": [
+          "Paul Erdős",
+          "R. R. Hall"
+        ],
+        "locator": "Printed p. 483, opening paragraph and its displayed conjectural bound. The counting function is defined on printed p. 480.",
+        "prior_credit": "Paul Erdős and R. R. Hall proposed the upper bound in their 1978 paper."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive real number $\\varepsilon$, is there a positive integer threshold $N$ such that the following inequality holds for every integer $n\\ge N$?\n$$\n\\tau_\\perp(n)<\\exp\\bigl((\\log n)^\\varepsilon\\bigr).\n$$",
+          "title": "Pointwise Upper Bound for the Number of Coprime Consecutive Divisor Pairs",
+          "value": "The formal statement fixes the strict inequality and lets the threshold depend on the positive real exponent, as in the asymptotic reading of the question."
+        },
+        "zh": {
+          "statement": "对每个正实数 $\\varepsilon$，是否存在正整数阈值 $N$，使得以下不等式对每个整数 $n\\ge N$ 都成立？\n$$\n\\tau_\\perp(n)<\\exp\\bigl((\\log n)^\\varepsilon\\bigr).\n$$",
+          "title": "相邻互素因子对数量的逐点上界猜想",
+          "value": "形式化保留严格不等式，并允许起始阈值随正实数指数变化，明确了原题的渐近量词。"
+        }
+      }
+    }
+  }
 }
